@@ -353,11 +353,12 @@ const PERSON_SAME_AS = [
 // Person keeps the Meraj Mirzaei page; MusicBrainz and Genius are shared.
 // Instagram likewise: Miragesohi has its own page (@miragesohi), and the
 // Person keeps the personal one (@merajmirzaei_music).
+const MIRAGESOHI_INSTAGRAM = 'https://www.instagram.com/miragesohi/';
 const MIRAGE_SAME_AS = [
   'https://open.spotify.com/artist/0MMVa85QISJ2PbwS9xrYX9',
   APPLE_MUSIC_ARTIST,
   'https://www.youtube.com/@Miragesohi',
-  'https://www.instagram.com/miragesohi/',
+  MIRAGESOHI_INSTAGRAM,
   'https://www.discogs.com/artist/18373596-Miragesohi',
   'https://musicbrainz.org/artist/5d52a3f9-f059-4c47-9f4e-0bdb61317fe3',
   'https://genius.com/merajmirzaei',
@@ -1199,11 +1200,13 @@ function renderRecordingDetailContent(entry, lang, hub, story, hasLyrics) {
   // track of theirs credited to Meraj Mirzaei — rather than out to
   // Spotify; that external link (when verified) is offered separately,
   // below, as its own button instead. Miragesohi has no per-artist page of
-  // its own (that's what /miragesohi already is), so on releases its name
-  // stays plain text.
-  const artistPageHref = hub === 'credits' && entry.artist_en && entry.artist_en !== 'Miragesohi'
-    ? pathFor(lang, 'credits/artist/' + slugifyName(entry.artist_en))
-    : null;
+  // its own under Credits; its official releases link to its profile.
+  const isMiragesohiRelease = hub === 'releases' && entry.artist_en === 'Miragesohi';
+  const artistPageHref = isMiragesohiRelease
+    ? pathFor(lang, 'miragesohi')
+    : hub === 'credits' && entry.artist_en && entry.artist_en !== 'Miragesohi'
+      ? pathFor(lang, 'credits/artist/' + slugifyName(entry.artist_en))
+      : null;
   const artistLink = findLink(entry.links, RE_SPOTIFY_ARTIST);
   const artistHtml = artistPageHref
     ? `<a href="${escapeHtmlAttr(artistPageHref)}">${escapeHtmlAttr(artist)}</a>`
@@ -1240,6 +1243,9 @@ function renderRecordingDetailContent(entry, lang, hub, story, hasLyrics) {
   if (artistLink) linkButtons.push(`<a class="btn" href="${escapeHtmlAttr(artistLink.url)}" target="_blank" rel="noopener noreferrer">${escapeHtmlAttr(L.artistSpotify)}</a>`);
   for (const l of extraLinksFor(entry)) {
     linkButtons.push(`<a class="btn" href="${escapeHtmlAttr(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtmlAttr(extraLinkLabel(l, lang))}</a>`);
+  }
+  if (isMiragesohiRelease) {
+    linkButtons.push(`<a class="btn" href="${MIRAGESOHI_INSTAGRAM}" target="_blank" rel="noopener noreferrer">${lang === 'fa' ? 'اینستاگرام میراژسهی' : 'Miragesohi on Instagram'}</a>`);
   }
   if (hasLyrics) {
     const lyricsHref = pathFor(lang, hub + '/' + slugifyName(entry.id) + '/lyrics');

@@ -471,6 +471,7 @@
         if(artistLink) linkrowHtml += '<a class="btn" href="'+esc(artistLink.url)+'" target="_blank" rel="noopener noreferrer">Spotify</a>\n  ';
         if(appleArtistLink) linkrowHtml += '<a class="btn" href="'+esc(appleArtistLink.url)+'" target="_blank" rel="noopener noreferrer">Apple Music</a>\n  ';
         if(channelLink) linkrowHtml += '<a class="btn" href="'+esc(channelLink.url)+'" target="_blank" rel="noopener noreferrer">YouTube</a>';
+        linkrowHtml += '\n  <a class="btn" href="https://www.instagram.com/miragesohi/" target="_blank" rel="noopener noreferrer">' + (lang === 'fa' ? 'اینستاگرام' : 'Instagram') + '</a>';
         var linkrowMount = document.querySelector(cfg.linkrowMount);
         if(linkrowMount) linkrowMount.innerHTML = linkrowHtml;
       }
