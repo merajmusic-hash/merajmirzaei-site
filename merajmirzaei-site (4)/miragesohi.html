@@ -361,6 +361,15 @@ section.profiles{margin-top:0}
   ]
 }
 </script>
+<style>
+.ms-portrait{display:block;width:100%;max-width:370px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 32%;border-radius:8px;margin-inline:auto}
+@media(max-width:380px){.rail .eyebrow{white-space:normal;overflow-wrap:anywhere}}.ms-intro{display:grid;gap:24px;align-items:center;grid-template-columns:minmax(0,1fr)}
+.ms-intro h1{font-size:clamp(1.65rem,10vw,3.5rem)}
+body.fa .ms-intro h1{font-size:clamp(1.65rem,9.5vw,3.5rem)}
+.ms-intro .linkrow{flex-flow:row wrap}
+@media(min-width:760px){.ms-intro{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,5vw,60px)}.ms-intro h1,body.fa .ms-intro h1{font-size:clamp(32px,4.65vw,56px)}}
+@media(max-width:759px){.ms-intro .ms-portrait{grid-row:1;max-width:310px}}
+</style>
 </head>
 <body>
 <header class="masthead">
@@ -384,7 +393,8 @@ section.profiles{margin-top:0}
 </header>
 
 <main class="wrap">
-<div class="hero" style="border-bottom:none;padding-bottom:26px">
+<div class="hero ms-intro" style="border-bottom:none;padding-bottom:26px">
+  <div>
   <h1 style="display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .3em;line-height:1.2">Miragesohi <bdi lang="fa" dir="rtl" style="font-family:var(--fa);font-size:.64em;letter-spacing:0;text-transform:none">(میراژسهی)</bdi></h1>
   <p class="role">Miragesohi (میراژسهی) is a singer, composer and producer based in London, born Meraj Mirzaei (معراج میرزایی) in Tehran. His music is pop with an electronic flavour.</p>
   <div class="linkrow">
@@ -393,6 +403,8 @@ section.profiles{margin-top:0}
     <a class="btn" href="https://www.youtube.com/@Miragesohi" target="_blank" rel="noopener noreferrer">YouTube</a>
     <a class="btn" href="https://www.instagram.com/miragesohi/" target="_blank" rel="noopener noreferrer">Instagram</a>
   </div>
+  </div>
+  <img class="ms-portrait" src="/images/brand/miragesohi-portrait.webp" width="864" height="1536" alt="Meraj Mirzaei, also known as Miragesohi" fetchpriority="high" decoding="async">
 </div>
 
 <section>
