@@ -18,6 +18,8 @@
   var LINKS = [
     { name: 'Instagram', url: 'https://www.instagram.com/merajmirzaei_music',
       svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>' },
+    { name: 'TikTok', url: 'https://www.tiktok.com/@miragesohi',
+      svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.1 2h3.4a5.55 5.55 0 0 0 5.3 5.35v3.52a9.27 9.27 0 0 1-5.3-1.72v6.31a6.9 6.9 0 1 1-6.89-6.9c.42 0 .84.04 1.23.11v3.66a3.37 3.37 0 1 0 2.26 3.19V2Z"/></svg>' },
     { name: 'Telegram', url: 'https://t.me/merajmirzaei',
       svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.6 10.8c-.9.35-.9 1.6.02 1.93l4.53 1.62 1.74 5.6c.22.7 1.1.9 1.6.36l2.5-2.7 4.9 3.6c.66.48 1.6.12 1.77-.68l3.2-15.1c.2-.9-.7-1.6-1.4-1.35Zm-3.2 3.4-8.4 7.6-.3 3.1-1.3-4.2 9.6-7.2c.2-.15.45.1.4.35Z"/></svg>' },
     { name: 'YouTube', url: 'https://youtube.com/@miragesohi',
@@ -43,7 +45,7 @@
       '.mm-social-bar{right:16px;top:50%;transform:translateY(-50%);flex-direction:column;gap:16px}' +
     '}' +
     '@media(max-width:' + (SWITCH_WIDTH - 1) + 'px){' +
-      '.mm-social-bar{left:0;right:0;bottom:0;justify-content:center;gap:28px;' +
+      '.mm-social-bar{left:0;right:0;bottom:0;justify-content:center;gap:clamp(12px,6vw,28px);' +
         'padding:9px 0 calc(9px + env(safe-area-inset-bottom));background:transparent}' +
       'body{padding-bottom:calc(50px + env(safe-area-inset-bottom))}' +
     '}';
@@ -56,4 +58,45 @@
     return '<a href="' + l.url + '" target="_blank" rel="noopener noreferrer" aria-label="' + l.name + '">' + l.svg + '</a>';
   }).join('');
   document.body.appendChild(bar);
+
+  // Keep shared, generated and re-rendered social sections in sync.
+  var tiktok = LINKS.find(function(item){ return item.name === 'TikTok'; });
+  var fa = document.documentElement.lang === 'fa';
+  function link(label){
+    var a = document.createElement('a');
+    a.href = tiktok.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer me';
+    a.textContent = label;
+    return a;
+  }
+  function hasTikTok(group){
+    return !!group.querySelector('a[href*="tiktok.com/@miragesohi"]');
+  }
+  function syncLinks(){
+    document.querySelectorAll('footer a[href*="instagram.com/merajmirzaei_music"]').forEach(function(a){
+      if (!hasTikTok(a.parentElement)) a.after(' · ', link('TikTok'));
+    });
+    document.querySelectorAll('a.btn[href*="instagram.com/miragesohi"],a.btn[href*="instagram.com/merajmirzaei_music"]').forEach(function(a){
+      if (hasTikTok(a.parentElement)) return;
+      var btn = link(fa ? 'تیک‌تاک' : 'TikTok');
+      btn.className = 'btn';
+      a.parentElement.style.flexWrap = 'wrap';
+      a.after(btn);
+    });
+    document.querySelectorAll('.pf-list a[href*="youtube.com/@miragesohi" i]').forEach(function(a){
+      var row = a.closest('li');
+      if (!row || hasTikTok(row.parentElement)) return;
+      var li = document.createElement('li');
+      var item = link('');
+      item.innerHTML = tiktok.svg + '<span class="pf-name">' +
+        (fa ? '<bdi>Miragesohi</bdi> در تیک‌تاک' : 'Miragesohi on TikTok') +
+        '</span><span class="pf-go" aria-hidden="true">' + (fa ? '←' : '→') + '</span>';
+      li.appendChild(item);
+      row.after(li);
+    });
+  }
+  syncLinks();
+  document.addEventListener('credits-rendered', syncLinks);
+
 })();
